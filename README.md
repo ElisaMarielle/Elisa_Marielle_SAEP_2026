@@ -1,7 +1,7 @@
 # Clínica Veterinária
 Sistema Web Full-stack de agendamentos em uma clínica veterinária
 
-[Documentação](./docs/Documentação SAEP.pdf)
+[Documentação](docs/documentacao.pdf)
 
 ## Tecnologias
 1. HTML5

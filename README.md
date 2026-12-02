@@ -36,7 +36,7 @@ npx prisma db seed
 
 ## Screenshots da Interface
 ![Login](docs/login.png)
-![inicial](docs/inicial.png)
+![inicial](docs/inicio.png)
 ![tutor](docs/tutores.png)
 ![pet](docs/pets.png)
 ![agendamentos](docs/agendamentos.png)

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Veterinária — SAEP</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+  </style>
+</head>
+<body>
+    <main id="login-view" class="login-layout">
+        <section class="login-card">
+            <p class="eyebrow">GESTÃO VETERINÁRIA</p>
+            <h1>Veterinária</h1>
+            <p class="muted">Entre para gerenciar sua clínica.</p>
+            <form id="login-form">
+                <label for="login-email">E-mail</label>
+                <input id="login-email" type="email" placeholder="seuemail@exemplo.com" required>
+                <label for="login-cpf">CPF</label>
+                <input id="login-cpf" type="text" inputmode="numeric" placeholder="Somente números" required>
+                <button class="primary full" type="submit">Entrar</button>
+                <p id="login-message" class="message"></p>
+            </form>
+            <button id="show-register" class="text-button" type="button">Cadastrar primeiro tutor</button>
+            <form id="register-form" class="hidden">
+                <div class="form-divider"></div>
+                <h3>Novo tutor</h3>
+                <label for="register-name">Nome</label>
+                <input id="register-name" required>
+                <label for="register-email">E-mail</label>
+                <input id="register-email" type="email" required>
+                <label for="register-cpf">CPF</label>
+                <input id="register-cpf" inputmode="numeric" maxlength="14" required>
+                <button class="primary full" type="submit">Cadastrar</button>
+                <p id="register-message" class="message"></p>
+            </form>
+        </section>
+    </main>
+
+    <div id="app-view" class="app hidden">
+        <aside class="sidebar">
+            <div class="side-brand">
+                <span><i class="fa-solid fa-paw"></i></span>
+                <div>
+                    <strong>MuitasPatas</strong>
+                    <small>Clínica veterinária</small>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-link active" data-section="inicio"><i class="fa-regular fa-house"></i><span>Início</span></button>
+                <button class="nav-link" data-section="tutores"><span>Tutores</span></button>
+                <button class="nav-link" data-section="pets"><span>Pets</span></button>
+                <button class="nav-link" data-section="agendamentos"><span>Agendamentos</span></button>
+            </nav>
+            <button id="logout-button" class="logout">↪ Sair do sistema</button>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PAINEL DE CONTROLE</p>
+                    <h2 id="page-title">Início</h2>
+                </div>
+                <div class="user-chip">
+                    <span class="avatar"><i class="fa-regular fa-face-laugh-beam"></i></span>
+                    <span id="logged-user">Usuário</span>
+                </div>
+            </header>
+
+            <section id="section-inicio" class="page-section">
+                    <div class="welcome">
+                    <div>
+                        <p class="eyebrow">BEM-VINDO(A) À MUITAS PATAS</p>
+                        <h1>Olá, <span id="welcome-user">!</span></h1>
+                        <p>Gerencie os tutores, pets e consultas da sua clínica em um só lugar.</p>
+                    </div>
+                    <div class="welcome-paw">🐾</div>
+                    </div>
+                <div class="stats">
+                    <article class="stat-card">
+                        <span><i class="fa-regular fa-user"></i></span>
+                        <p>Tutores cadastrados</p>
+                        <strong id="count-tutores">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span><i class="fa-solid fa-paw"></i></span>
+                        <p>Pets cadastrados</p>
+                        <strong id="count-pets">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span><i class="fa-regular fa-calendar"></i></span>
+                        <p>Agendamentos</p>
+                        <strong id="count-agendamentos">0</strong>
+                    </article>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Próximos agendamentos</h3>
+                            <p>Confira os atendimentos cadastrados.</p>
+                        </div>
+                        <button class="secondary" data-go="agendamentos">Ver todos</button>
+                    </div>
+                    <div id="home-appointments" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <section id="section-tutores" class="page-section hidden">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Cadastro de tutores</h3>
+                            <p>Pesquise, cadastre e atualize os dados dos tutores.</p>
+                        </div>
+                    </div>
+                    <form id="tutor-form" class="form-grid">
+                        <input type="hidden" id="tutor-id">
+                        <div>
+                            <label for="tutor-nome">Nome completo</label>
+                            <input id="tutor-nome" required>
+                        </div>
+                        <div>
+                            <label for="tutor-email">E-mail</label>
+                            <input id="tutor-email" type="email" required>
+                        </div>
+                        <div>
+                            <label for="tutor-cpf">CPF</label>
+                            <input id="tutor-cpf" inputmode="numeric" placeholder="Somente números" required>
+                        </div>
+                        <div class="form-actions">
+                            <button class="primary" type="submit" id="tutor-submit">Cadastrar tutor</button>
+                            <button class="secondary hidden" type="button" id="tutor-cancel">Cancelar edição</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Tutores cadastrados</h3>
+                            <p>Digite um nome, e-mail ou CPF para filtrar a lista.</p>
+                        </div>
+                    </div>
+                    <input id="tutor-search" class="search" placeholder="⌕  Buscar tutor...">
+                    <div id="tutor-list" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <section id="section-pets" class="page-section hidden">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Cadastro de pets</h3>
+                            <p>Todo pet deve estar associado a um tutor.</p>
+                        </div>
+                    </div>
+                    <form id="pet-form" class="form-grid">
+                        <input type="hidden" id="pet-id">
+                        <div>
+                            <label for="pet-nome">Nome do pet</label>
+                            <input id="pet-nome" required>
+                        </div>
+                        <div>
+                            <label for="pet-tipo">Tipo</label>
+                            <select id="pet-tipo" required>
+                                <option value="">Selecione</option>
+                                <option>Cachorro</option>
+                                <option>Gato</option>
+                                <option>Pássaro</option>
+                                <option>Coelho</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        <div class="wide">
+                            <label for="pet-tutor">Tutor responsável</label>
+                            <select id="pet-tutor" required>
+                                <option value="">Selecione um tutor</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button class="primary" type="submit" id="pet-submit">Cadastrar pet</button>
+                            <button class="secondary hidden" type="button" id="pet-cancel">Cancelar edição</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Pets cadastrados</h3>
+                            <p>Lista de animais e seus responsáveis.</p>
+                        </div>
+                    </div>
+                    <div id="pet-list" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <section id="section-agendamentos" class="page-section hidden">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Novo agendamento</h3>
+                            <p>Registre uma consulta para um pet cadastrado.</p>
+                        </div>
+                    </div>
+                    <form id="appointment-form" class="form-grid">
+                        <input type="hidden" id="appointment-id">
+                        <div>
+                            <label for="appointment-title">Descrição</label>
+                            <input id="appointment-title" placeholder="Ex.: Consulta de rotina" required>
+                        </div>
+                        <div>
+                            <label for="appointment-date">Data e horário</label>
+                            <input id="appointment-date" type="datetime-local" required>
+                        </div>
+                        <div class="wide">
+                            <label for="appointment-pet">Pet</label>
+                            <select id="appointment-pet" required>
+                                <option value="">Selecione um pet</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button class="primary" type="submit" id="appointment-submit">Cadastrar agendamento</button>
+                            <button class="secondary hidden" type="button" id="appointment-cancel">Cancelar edição</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Agendamentos cadastrados</h3>
+                            <p>Ordenados pela data do atendimento.</p>
+                        </div>
+                    </div>
+                    <div id="appointment-list" class="table-wrap"></div>
+                </div>
+            </section>
+            <div id="toast" class="toast"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
